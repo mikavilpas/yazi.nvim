@@ -9,7 +9,7 @@ ripgrep = { version = "16.0.0", exe = "rg" }
 "github:kjanat/actionlint" = "1.17.1"
 "github:rvben/rumdl" = "0.3.10"
 zizmor = "1.33.1"
-"aqua:Kampfkarren/selene" = "0.32.0"
+"aqua:Kampfkarren/selene" = "0.33.0"
 
 [tools."github:EmmyLuaLs/emmylua-analyzer-rust"]
 version = "0.25.1"
