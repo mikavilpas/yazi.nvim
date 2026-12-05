@@ -14,7 +14,7 @@
     "@types/node": "26.6.11",
     "@types/tinycolor2": "1.4.6",
     "assert": "2.1.0",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "cypress": "16.5.0",
     "eslint-plugin-no-only-tests": "3.4.0",
     "oxlint": "1.96.0",
