@@ -13,7 +13,7 @@ env:
   # renovate: datasource=git-refs-master packageName=https://github.com/neovim/neovim
   NEOVIM_NIGHTLY_COMMIT: 65a693eb3e56124488ac90f1052e863cb2415f69
   # renovate: datasource=git-refs packageName=https://github.com/sxyazi/yazi
-  YAZI_NIGHTLY_COMMIT: a7293f97cf75afaff198bce716b75807f57e3389
+  YAZI_NIGHTLY_COMMIT: d827362816782cba518c6bba9a8c7bec95b8a982
 
 jobs:
   build-neovim-nightly:
