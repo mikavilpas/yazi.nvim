@@ -81,7 +81,7 @@ vim.list_extend(plugins, {
   {
     "https://github.com/ibhagwan/fzf-lua",
     -- renovate: datasource=git-refs packageName=https://github.com/ibhagwan/fzf-lua
-    commit = "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
+    commit = "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
   },
   {
     "https://github.com/MagicDuck/grug-far.nvim",
