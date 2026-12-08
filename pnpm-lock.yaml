@@ -196,7 +196,7 @@ importers:
         version: 21.3.0
       '@mikavilpas/knip-config':
         specifier: 1.0.1
-        version: 1.0.1(knip@6.51.1)
+        version: 1.0.1(knip@6.52.0)
       '@mikavilpas/oxfmt-config':
         specifier: 3.0.3
         version: 3.0.3(oxfmt@0.81.0)
@@ -204,8 +204,8 @@ importers:
         specifier: 26.6.11
         version: 26.6.11
       knip:
-        specifier: 6.51.1
-        version: 6.51.1
+        specifier: 6.52.0
+        version: 6.52.0
       oxfmt:
         specifier: 0.81.0
         version: 0.81.0
@@ -1905,8 +1905,8 @@ packages:
   jsprim@2.0.2:
     resolution: {integrity: sha512-gqXddjPqQ6G40VdnI6T6yObEC+pDNvyP95wdQhkWkg7crHH3km5qP1FsOXEkzEQwnz6gz5qGTn1c2Y52wP3OyQ==}
 
-  knip@6.51.1:
-    resolution: {integrity: sha512-708u8ARC50tYA/dwMrLFWwD7LeD/FQOX7uO8p2Ms9pY0xHSUtpinClv5laFTPj9dig1uHOrHKNAexOA6bADl0w==}
+  knip@6.52.0:
+    resolution: {integrity: sha512-GAYxjBb/id8DnnXigY3sPDdl+933Gf3urGPcrH6eHWEVThtHDSl6MrrOfn8lnnmJ+0a8903FqTDbZQsKwskKYg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -2775,9 +2775,9 @@ snapshots:
     dependencies:
       '@hapi/hoek': 11.0.7
 
-  '@mikavilpas/knip-config@1.0.1(knip@6.51.1)':
+  '@mikavilpas/knip-config@1.0.1(knip@6.52.0)':
     dependencies:
-      knip: 6.51.1
+      knip: 6.52.0
 
   '@mikavilpas/oxfmt-config@3.0.3(oxfmt@0.81.0)':
     dependencies:
@@ -3869,7 +3869,7 @@ snapshots:
       json-schema: 0.4.0
       verror: 1.10.0
 
-  knip@6.51.1:
+  knip@6.52.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.3
