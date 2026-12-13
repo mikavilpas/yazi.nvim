@@ -17,7 +17,7 @@ M.callback = function(data)
       if utils.matches_filters(filters, data.fname) then
         local params = {
           files = {
-            { uri = vim.uri_from_fname(data.fname) },
+            { uri = vim.uri.from_fname(data.fname) },
           },
         }
         client.notify("workspace/didCreateFiles", params)
