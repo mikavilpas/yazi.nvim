@@ -13,6 +13,13 @@ zizmor = "1.33.1"
 [settings]
 lockfile = true
 
+# install with
+# - mise bootstrap packages status
+# - mise bootstrap packages install
+# - mise bootstrap packages up --manager brew
+[bootstrap.packages]
+"brew:coreutils" = { version = "latest", os = "macos/arm64" }
+
 [tools."github:EmmyLuaLs/emmylua-analyzer-rust"]
 version = "0.25.1"
 
