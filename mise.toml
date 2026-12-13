@@ -2,7 +2,7 @@
 fzf = "0.75.0"
 # fd is a dependency of telescope and fzf-lua
 fd = "10.5.2"
-lua = "5.1"
+"vfox:jdx/vfox-lua" = "5.1"
 # ripgrep is a dependency of telescope and fzf-lua
 ripgrep = { version = "16.0.0", exe = "rg" }
 "github:JohnnyMorganz/stylua" = "2.6.0"
