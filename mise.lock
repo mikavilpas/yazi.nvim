@@ -347,11 +347,6 @@ url = "https://github.com/rvben/rumdl/releases/download/v0.4.0/rumdl-v0.4.0-x86_
 url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/849520808"
 provenance = "github-attestations"
 
-[[tools.lua]]
-version = "5.1"
-backend = "asdf:lua"
-specifiers = ["5.1"]
-
 [[tools.node]]
 version = "26.14.0"
 backend = "core:node"
@@ -481,6 +476,39 @@ checksum = "sha256:f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73
 url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739355"
 provenance = "github-attestations"
+
+[[tools."vfox:jdx/vfox-lua"]]
+version = "5.1"
+backend = "vfox:jdx/vfox-lua"
+specifiers = ["5.1"]
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-arm64"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-arm64-musl"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-x64"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-x64-musl"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.macos-arm64"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.macos-x64"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.windows-x64"]
+checksum = "sha256:7f5bb9061eb3b9ba1e406a5aa68001a66cb82bac95748839dc02dd10048472c1"
+url = "https://www.lua.org/ftp/lua-5.1.tar.gz"
 
 [[tools.zizmor]]
 version = "1.33.1"
