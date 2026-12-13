@@ -8,7 +8,7 @@ local function get_default_yazi_border()
   if #border > 1 then
     return border
   end
-  return border[1] or "rounded"
+  return (border and border[1]) or "rounded"
 end
 
 function M.default()
