@@ -10,6 +10,8 @@ ripgrep = { version = "16.0.0", exe = "rg" }
 "github:rvben/rumdl" = "0.4.0"
 zizmor = "1.33.1"
 "aqua:Kampfkarren/selene" = "0.33.0"
+[settings]
+lockfile = true
 
 [tools."github:EmmyLuaLs/emmylua-analyzer-rust"]
 version = "0.25.1"
