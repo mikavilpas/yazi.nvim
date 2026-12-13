@@ -9,7 +9,7 @@ local function getWorkspaceEdit(client, fname)
   local will_create_params = {
     files = {
       {
-        uri = vim.uri_from_fname(fname),
+        uri = vim.uri.from_fname(fname),
       },
     },
   }
