@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Build pinned Neovim nightly
-        uses: mikavilpas/neovim-action/build-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/build-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
@@ -54,13 +54,13 @@ jobs:
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.name == 'nightly'
-        uses: mikavilpas/neovim-action/restore-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/restore-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
       - name: Install stable Neovim
         if: matrix.neovim.name == 'stable'
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1.6.2
         env:
           # https://github.com/rhysd/action-setup-vim/issues/80
           TMPDIR: ${{ runner.temp }}
@@ -69,7 +69,7 @@ jobs:
           version: stable
 
       - name: Run tests
-        uses: mikavilpas/neovim-action/busted@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/busted@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
 
   e2e:
     name: "E2E (neovim ${{ matrix.neovim.name }}, yazi ${{ matrix.yazi-version.name }})"
@@ -146,13 +146,13 @@ jobs:
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.name == 'nightly'
-        uses: mikavilpas/neovim-action/restore-nightly@4f1c9a2235ee7428930602c0ba3e4f20377b61d8 # v3.3.0
+        uses: mikavilpas/neovim-action/restore-nightly@7f64ead47fd86716de76ea70b198d5d70bc03619 # v3.3.1
         with:
           commit: ${{ env.NEOVIM_NIGHTLY_COMMIT }}
 
       - name: Install stable Neovim
         if: matrix.neovim.name == 'stable'
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8 # v1.6.2
         env:
           # https://github.com/rhysd/action-setup-vim/issues/80
           TMPDIR: ${{ runner.temp }}

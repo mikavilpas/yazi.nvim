@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - name: LuaRocks Upload
-        uses: nvim-neorocks/luarocks-tag-release@64d58d6c6ae7e6bdb745f04c09e7fb72c5008c52 # v9.20.0
+        uses: nvim-neorocks/luarocks-tag-release@2287730c5f3d21d27b8b0a3ce88afe93d41a4978 # v9.21.1
         env:
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
         with:
