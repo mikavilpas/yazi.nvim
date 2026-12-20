@@ -22,9 +22,9 @@
     "@mikavilpas/knip-config": "1.0.1",
     "@mikavilpas/oxfmt-config": "3.0.3",
     "@types/node": "26.6.12",
-    "knip": "6.55.0",
-    "oxfmt": "0.82.0",
+    "knip": "6.56.2",
+    "oxfmt": "0.83.0",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
