@@ -18,10 +18,10 @@
     "cypress": "16.6.0",
     "eslint-plugin-no-only-tests": "3.4.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "tinycolor2": "1.6.0",
     "type-fest": "6.0.3",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "wait-on": "9.5.1",
     "zod": "4.6.7"
   }
