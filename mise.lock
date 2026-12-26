@@ -89,51 +89,51 @@ url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719974267"
 provenance = "github-attestations"
 
 [[tools.fzf]]
-version = "0.76.0"
+version = "0.77.0"
 backend = "aqua:junegunn/fzf"
-specifiers = ["0.76.0"]
+specifiers = ["0.77.0"]
 
 [tools.fzf."platforms.linux-arm64"]
-checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
+checksum = "sha256:9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283182"
 
 [tools.fzf."platforms.linux-arm64-musl"]
-checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
+checksum = "sha256:9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283182"
 
 [tools.fzf."platforms.linux-x64"]
-checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
+checksum = "sha256:20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283448"
 
 [tools.fzf."platforms.linux-x64-musl"]
-checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
+checksum = "sha256:20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283448"
 
 [tools.fzf."platforms.macos-arm64"]
-checksum = "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a"
+checksum = "sha256:f43e590fdba241a84b4414fce7d81dba0dce74fd03a4e58ce27f9598940d9483"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721172"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947282813"
 
 [tools.fzf."platforms.macos-x64"]
-checksum = "sha256:bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba"
+checksum = "sha256:92b032c369b1170cb11bb6794b22587c5b5f9526b199d61c03f64738cf393a46"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721065"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283414"
 
 [tools.fzf."platforms.windows-x64"]
-checksum = "sha256:5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42"
+checksum = "sha256:1b2336e0bc52dad38772a1139f6fdd902cf8bd660f2fd0a955e4c504029b4dfc"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720970"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_amd64.zip"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283047"
 
 [[tools."github:EmmyLuaLs/emmylua-analyzer-rust"]]
 version = "0.25.1"
