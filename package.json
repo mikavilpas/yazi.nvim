@@ -23,7 +23,7 @@
     "@mikavilpas/oxfmt-config": "3.0.3",
     "@types/node": "26.6.12",
     "knip": "6.57.0",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "typescript": "7.1.2"
   },
   "packageManager": "pnpm@12.30.1"
