@@ -106,30 +106,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install tools with UBI
-        shell: bash
-        run: |
-          mkdir -p "$HOME/.local/bin"
-          # make the tools available for subsequent steps
-          echo "$(pwd)/bin" >> "$GITHUB_PATH"
-          curl --silent --location \
-              https://raw.githubusercontent.com/houseabsolute/ubi/master/bootstrap/bootstrap-ubi.sh |
-              TARGET="$HOME/.local/bin" sh
-
-          VERSION=$(yq '.tools."github:EmmyLuaLs/emmylua-analyzer-rust".version' mise.toml)
-          ubi --project EmmyLuaLs/emmylua-analyzer-rust --tag "$VERSION" --exe emmylua_ls --matching-regex "^emmylua_ls"
-
-          VERSION=$(yq '.tools.ripgrep.version' mise.toml)
-          ubi --project BurntSushi/ripgrep --tag "$VERSION" --exe rg
-
-          VERSION=$(yq '.tools.fzf' mise.toml)
-          ubi --project junegunn/fzf --tag "v$VERSION"
-
-          VERSION=$(yq '.tools.fd' mise.toml)
-          ubi --project sharkdp/fd --tag "v$VERSION"
-          ls -alR bin
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        name: Install tools with mise
+        with:
+          install_args: github:EmmyLuaLs/emmylua-analyzer-rust ripgrep fzf fd
 
       - name: Restore the pinned Yazi nightly
         if: matrix.yazi-version.name == 'nightly'
@@ -137,12 +117,18 @@ jobs:
         with:
           commit: ${{ env.YAZI_NIGHTLY_COMMIT }}
 
-      - name: Download prebuilt yazi version
+      - name: Install prebuilt yazi with mise
         if: matrix.yazi-version.method == 'download'
+        # The yazi versions come from the matrix, so they are not in mise.toml or
+        # mise.lock. mise-action can't be used here because it always installs
+        # with `--locked` when a mise.lock exists, and only adds tools that are
+        # in mise.toml to the PATH.
         run: |
-          ubi --project sxyazi/yazi --tag "${{ matrix.yazi-version.version }}" --extract-all
+          mise install "yazi@$YAZI_VERSION"
+          mise bin-paths "yazi@$YAZI_VERSION" >> "$GITHUB_PATH"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YAZI_VERSION: ${{ matrix.yazi-version.version }}
+          MISE_LOCKFILE: "false"
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.name == 'nightly'

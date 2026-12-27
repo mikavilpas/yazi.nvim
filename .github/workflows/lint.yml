@@ -11,20 +11,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install tools with UBI
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p "$HOME/.local/bin"
-          # make the tools available for subsequent steps
-          echo "$(pwd)/bin" >> "$GITHUB_PATH"
-          curl --silent --location \
-              https://raw.githubusercontent.com/houseabsolute/ubi/master/bootstrap/bootstrap-ubi.sh |
-              TARGET="$HOME/.local/bin" sh
-
-          VERSION=$(yq '.tools."aqua:Kampfkarren/selene"' mise.toml)
-          ubi --project Kampfkarren/selene --tag "$VERSION"
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        name: Install tools with mise
+        with:
+          install_args: aqua:Kampfkarren/selene
       - name: run selene
         shell: bash
         run: |
