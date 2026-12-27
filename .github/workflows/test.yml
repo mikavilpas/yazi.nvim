@@ -117,11 +117,18 @@ jobs:
         with:
           commit: ${{ env.YAZI_NIGHTLY_COMMIT }}
 
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-        name: Install prebuilt yazi with mise
+      - name: Install prebuilt yazi with mise
         if: matrix.yazi-version.method == 'download'
-        with:
-          install_args: yazi@${{ matrix.yazi-version.version }}
+        # The yazi versions come from the matrix, so they are not in mise.toml or
+        # mise.lock. mise-action can't be used here because it always installs
+        # with `--locked` when a mise.lock exists, and only adds tools that are
+        # in mise.toml to the PATH.
+        run: |
+          mise install "yazi@$YAZI_VERSION"
+          mise bin-paths "yazi@$YAZI_VERSION" >> "$GITHUB_PATH"
+        env:
+          YAZI_VERSION: ${{ matrix.yazi-version.version }}
+          MISE_LOCKFILE: "false"
 
       - name: Download pinned Neovim nightly
         if: matrix.neovim.name == 'nightly'
