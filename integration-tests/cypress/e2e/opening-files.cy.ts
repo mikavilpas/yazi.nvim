@@ -325,7 +325,12 @@ describe("opening files", () => {
         // edit the name of the file
         cy.contains("initial-file.txt")
         cy.typeIntoTerminal("cc")
-        cy.typeIntoTerminal("renamed-file.txt{esc}")
+        cy.typeIntoTerminal("renamed-file.txt")
+        {
+          cy.contains("-- INSERT --")
+          cy.typeIntoTerminal("{esc}")
+          cy.contains("-- INSERT --").should("not.exist")
+        }
         cy.contains("renamed-file.txt")
         cy.typeIntoTerminal(":xa{enter}")
 
