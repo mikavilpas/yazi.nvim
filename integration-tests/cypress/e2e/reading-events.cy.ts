@@ -276,6 +276,10 @@ describe("'rename' events", () => {
       cy.contains(nvim.dir.contents["initial-file.txt"].name)
       cy.contains("If you see this text, Neovim is ready!")
 
+      nvim.waitForLuaCode({
+        luaAssertion: `assert(vim.api.nvim_buf_get_name(0):match("initial%-file.txt$"))`,
+      })
+
       // start yazi
       cy.typeIntoTerminal("{upArrow}")
       assertYaziIsReady(nvim)
@@ -287,8 +291,12 @@ describe("'rename' events", () => {
       cy.typeIntoTerminal("r")
       cy.contains("Rename:")
       cy.typeIntoTerminal("2{enter}")
+      nvim.waitForLuaCode({
+        // all buffers should include the new file name
+        luaAssertion: `assert(vim.api.nvim_list_bufs()[1] and vim.api.nvim_buf_get_name(vim.api.nvim_list_bufs()[1]):match("initial%-file2.txt$"))`,
+      })
 
-      cy.get("Rename").should("not.exist")
+      cy.contains("Rename:").should("not.exist")
 
       // yazi should be showing the new file name
       const newFileName = "initial-file2.txt"
@@ -307,8 +315,8 @@ describe("'rename' events", () => {
       cy.contains("other-subdirectory" satisfies MyTestDirectoryFile).should("not.exist")
       cy.contains(newFileName).should("not.exist")
 
-      nvim.runExCommand({ command: ":buffers" }).should(result => {
-        expect(result.value).to.match(new RegExp("initial-file.txt" satisfies MyTestDirectoryFile))
+      nvim.waitForLuaCode({
+        luaAssertion: `assert(vim.api.nvim_buf_get_name(0):match("initial%-file.txt$"))`,
       })
     })
   })
