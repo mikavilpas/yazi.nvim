@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.0.3](https://github.com/mikavilpas/yazi.nvim/compare/v14.0.2...v14.0.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* LSP client method calls in rename handler ([#2394](https://github.com/mikavilpas/yazi.nvim/issues/2394)) ([62ba2d4](https://github.com/mikavilpas/yazi.nvim/commit/62ba2d493d6f57b8717d987bea4e670aac214398))
+
 ## [14.0.2](https://github.com/mikavilpas/yazi.nvim/compare/v14.0.1...v14.0.2) (2026-09-25)
 
 
