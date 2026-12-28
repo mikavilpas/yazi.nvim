@@ -263,19 +263,24 @@ describe("snacks.picker integration (grep)", () => {
       cy.typeIntoTerminal("  ")
       cy.contains("Smart")
 
-      cy.typeIntoTerminal(
-        // the filter has issues with special characters, so only type part of
-        // the name
-        ("dir with (parens ) and spaces" satisfies MyTestDirectoryFile).slice(0, "dir with".length),
-      )
-      cy.contains("2/") // snacks shows the list of files has been filtered to 2 items
+      {
+        const dir = "dir with (parens ) and spaces" satisfies MyTestDirectoryFile
+        cy.typeIntoTerminal(
+          // the filter has issues with special characters, so only type part
+          // of the name
+          dir.slice(dir.length - "spaces".length) + "/",
+        )
+        cy.contains("2/") // snacks shows the list of files has been filtered to 2 items
+      }
 
       // select both files
       cy.contains("file1.txt")
       cy.contains("file2.txt")
-      cy.typeIntoTerminal("{control+i}{control+i}")
-      // wait for the selection to complete
-      cy.contains("(2)") // the snacks ui shows that 2 search results (files) are now visible
+      cy.typeIntoTerminal("{control+i}")
+      cy.contains("(1)") // the snacks ui shows that 2 search results (files) are now visible
+      cy.typeIntoTerminal("{control+i}")
+      cy.contains("(2)")
+
       textIsVisibleWithColor("●", rgbify(flavors.macchiato.colors.peach.rgb))
 
       // press the keybinding to copy the relative paths
