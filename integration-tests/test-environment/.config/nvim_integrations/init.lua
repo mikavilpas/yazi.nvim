@@ -86,7 +86,7 @@ vim.list_extend(plugins, {
   {
     "https://github.com/MagicDuck/grug-far.nvim",
     -- renovate: datasource=git-refs packageName=https://github.com/MagicDuck/grug-far.nvim
-    commit = "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
+    commit = "2ae674a4e8decb5f5eee099d573fa551e8761f6b",
     opts = {},
   },
 
