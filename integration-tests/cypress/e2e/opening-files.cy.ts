@@ -325,7 +325,12 @@ describe("opening files", () => {
         // edit the name of the file
         cy.contains("initial-file.txt")
         cy.typeIntoTerminal("cc")
-        cy.typeIntoTerminal("renamed-file.txt{esc}")
+        cy.typeIntoTerminal("renamed-file.txt")
+        {
+          cy.contains("-- INSERT --")
+          cy.typeIntoTerminal("{esc}")
+          cy.contains("-- INSERT --").should("not.exist")
+        }
         cy.contains("renamed-file.txt")
         cy.typeIntoTerminal(":xa{enter}")
 
@@ -500,11 +505,13 @@ describe("opening files", () => {
 
       cy.typeIntoTerminal("{upArrow}")
       assertYaziIsReady(nvim)
+      cy.contains("NOR") // yazi is visible
       cy.contains(nvim.dir.contents["dir with (parens ) and spaces"].contents["file2.txt"].name)
 
       // select all files and open them
       cy.typeIntoTerminal("{control+a}")
       cy.typeIntoTerminal("{enter}")
+      cy.contains("NOR").should("not.exist") // wait for yazi to close
 
       nvim.runExCommand({ command: "buffers" }).then(result => {
         expect(result.value).to.contain("dir with (parens ) and spaces/file1.txt" satisfies MyTestDirectoryFile)

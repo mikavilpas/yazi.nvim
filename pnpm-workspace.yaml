@@ -7,3 +7,5 @@ allowBuilds:
 saveExact: true
 
 # https://pnpm.io/pnpm-workspace_yaml
+minimumReleaseAgeExclude:
+  - "@tui-sandbox/library@14.0.0"

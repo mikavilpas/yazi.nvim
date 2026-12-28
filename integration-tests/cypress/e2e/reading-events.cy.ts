@@ -255,8 +255,10 @@ describe("'rename' events", () => {
       // a yazi dialog should pop up
       cy.contains("Overwrite file?")
       cy.typeIntoTerminal("y")
-      cy.contains("Rename").should("not.exist")
+      cy.contains("Overwrite file?").should("not.exist")
       cy.typeIntoTerminal("q")
+      // wait for yazi to close
+      cy.contains("other-subdirectory" satisfies MyTestDirectoryFile).should("not.exist")
 
       nvim.runExCommand({ command: ":buffers" }).should(result => {
         expect(result.value).to.not.match(new RegExp("file2.txt" satisfies MyTestDirectoryFile))
@@ -274,6 +276,10 @@ describe("'rename' events", () => {
       cy.contains(nvim.dir.contents["initial-file.txt"].name)
       cy.contains("If you see this text, Neovim is ready!")
 
+      nvim.waitForLuaCode({
+        luaAssertion: `assert(vim.api.nvim_buf_get_name(0):match("initial%-file.txt$"))`,
+      })
+
       // start yazi
       cy.typeIntoTerminal("{upArrow}")
       assertYaziIsReady(nvim)
@@ -285,8 +291,12 @@ describe("'rename' events", () => {
       cy.typeIntoTerminal("r")
       cy.contains("Rename:")
       cy.typeIntoTerminal("2{enter}")
+      nvim.waitForLuaCode({
+        // all buffers should include the new file name
+        luaAssertion: `assert(vim.api.nvim_list_bufs()[1] and vim.api.nvim_buf_get_name(vim.api.nvim_list_bufs()[1]):match("initial%-file2.txt$"))`,
+      })
 
-      cy.get("Rename").should("not.exist")
+      cy.contains("Rename:").should("not.exist")
 
       // yazi should be showing the new file name
       const newFileName = "initial-file2.txt"
@@ -298,12 +308,15 @@ describe("'rename' events", () => {
       cy.typeIntoTerminal("{backspace}")
       cy.contains(newFileName)
       cy.typeIntoTerminal("{enter}")
+      cy.contains("Rename:").should("not.exist")
 
       cy.typeIntoTerminal("q")
+      // wait for yazi to close
+      cy.contains("other-subdirectory" satisfies MyTestDirectoryFile).should("not.exist")
       cy.contains(newFileName).should("not.exist")
 
-      nvim.runExCommand({ command: ":buffers" }).should(result => {
-        expect(result.value).to.match(new RegExp("initial-file.txt" satisfies MyTestDirectoryFile))
+      nvim.waitForLuaCode({
+        luaAssertion: `assert(vim.api.nvim_buf_get_name(0):match("initial%-file.txt$"))`,
       })
     })
   })
