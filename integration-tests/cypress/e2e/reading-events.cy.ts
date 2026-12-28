@@ -255,8 +255,10 @@ describe("'rename' events", () => {
       // a yazi dialog should pop up
       cy.contains("Overwrite file?")
       cy.typeIntoTerminal("y")
-      cy.contains("Rename").should("not.exist")
+      cy.contains("Overwrite file?").should("not.exist")
       cy.typeIntoTerminal("q")
+      // wait for yazi to close
+      cy.contains("other-subdirectory" satisfies MyTestDirectoryFile).should("not.exist")
 
       nvim.runExCommand({ command: ":buffers" }).should(result => {
         expect(result.value).to.not.match(new RegExp("file2.txt" satisfies MyTestDirectoryFile))
@@ -298,8 +300,11 @@ describe("'rename' events", () => {
       cy.typeIntoTerminal("{backspace}")
       cy.contains(newFileName)
       cy.typeIntoTerminal("{enter}")
+      cy.contains("Rename:").should("not.exist")
 
       cy.typeIntoTerminal("q")
+      // wait for yazi to close
+      cy.contains("other-subdirectory" satisfies MyTestDirectoryFile).should("not.exist")
       cy.contains(newFileName).should("not.exist")
 
       nvim.runExCommand({ command: ":buffers" }).should(result => {
