@@ -8,6 +8,7 @@ const config: UserConfig = {
     "body-max-line-length": [RuleConfigSeverity.Disabled],
     "footer-max-line-length": [RuleConfigSeverity.Disabled],
     "header-case": [RuleConfigSeverity.Disabled],
+    "subject-case": [RuleConfigSeverity.Disabled],
     "body-case": [RuleConfigSeverity.Disabled],
   },
 }
